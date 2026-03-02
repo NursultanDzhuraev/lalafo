@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.4.xsd">
+
+  <module name="marketplace" package="com.lalafo.marketplace.entity"/>
+
+  <entity name="MarketplaceUser">
+    <string name="fullName" required="true"/>
+    <string name="email" required="true" unique="true"/>
+    <string name="phone"/>
+    <string name="passwordHash"/>
+    <string name="status"/>
+    <datetime name="createdAt"/>
+  </entity>
+
+  <entity name="Category">
+    <string name="name" required="true"/>
+    <string name="slug" required="true"/>
+    <many-to-one name="parent" ref="Category"/>
+    <datetime name="createdAt"/>
+  </entity>
+
+  <entity name="Item">
+    <string name="title" required="true"/>
+    <text name="description"/>
+    <decimal name="price" scale="2"/>
+    <string name="currency"/>
+    <string name="status"/>
+    <string name="location"/>
+    <integer name="viewCount"/>
+    <datetime name="createdAt"/>
+    <many-to-one name="seller" ref="MarketplaceUser"/>
+    <many-to-one name="category" ref="Category"/>
+    <one-to-many name="images" ref="ItemImage" mappedBy="item"/>
+  </entity>
+
+  <entity name="ItemImage">
+    <string name="imagePath"/>
+    <integer name="orderIndex"/>
+    <many-to-one name="item" ref="Item"/>
+  </entity>
+
+  <entity name="Message">
+    <text name="content"/>
+    <datetime name="createdAt"/>
+    <boolean name="isRead"/>
+    <many-to-one name="sender" ref="MarketplaceUser"/>
+    <many-to-one name="receiver" ref="MarketplaceUser"/>
+    <many-to-one name="item" ref="Item"/>
+  </entity>
+
+  <entity name="Favorite">
+    <datetime name="createdAt"/>
+    <many-to-one name="user" ref="MarketplaceUser"/>
+    <many-to-one name="item" ref="Item"/>
+  </entity>
+</domain-models>

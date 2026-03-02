@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.4.xsd">
+
+  <form name="marketplace-user-form" title="User" model="com.lalafo.marketplace.entity.User">
+    <panel>
+      <field name="fullName"/>
+      <field name="email"/>
+      <field name="phone"/>
+      <field name="status"/>
+    </panel>
+  </form>
+
+  <grid name="marketplace-user-grid" title="Users" model="com.lalafo.marketplace.entity.User">
+    <field name="fullName"/>
+    <field name="email"/>
+    <field name="status"/>
+    <field name="createdAt"/>
+  </grid>
+
+  <form name="category-form" title="Category" model="com.lalafo.marketplace.entity.Category">
+    <panel>
+      <field name="name"/>
+      <field name="slug"/>
+      <field name="parent"/>
+    </panel>
+  </form>
+
+  <grid name="category-grid" title="Categories" model="com.lalafo.marketplace.entity.Category">
+    <field name="name"/>
+    <field name="slug"/>
+    <field name="parent"/>
+  </grid>
+
+  <form name="item-form" title="Item" model="com.lalafo.marketplace.entity.Item">
+    <panel>
+      <field name="title"/>
+      <field name="description"/>
+      <field name="price"/>
+      <field name="currency"/>
+      <field name="status"/>
+      <field name="location"/>
+      <field name="seller"/>
+      <field name="category"/>
+    </panel>
+  </form>
+
+  <grid name="item-grid" title="Items" model="com.lalafo.marketplace.entity.Item">
+    <field name="title"/>
+    <field name="price"/>
+    <field name="status"/>
+    <field name="location"/>
+    <field name="viewCount"/>
+  </grid>
+
+  <form name="message-form" title="Message" model="com.lalafo.marketplace.entity.Message">
+    <panel>
+      <field name="sender"/>
+      <field name="receiver"/>
+      <field name="item"/>
+      <field name="content"/>
+      <field name="isRead"/>
+    </panel>
+  </form>
+
+  <grid name="favorites-grid" title="Favorites" model="com.lalafo.marketplace.entity.Favorite">
+    <field name="user"/>
+    <field name="item"/>
+    <field name="createdAt"/>
+  </grid>
+
+  <dashboard name="admin-dashboard" title="Admin Dashboard">
+    <dashlet action="action-total-users" title="Total users" colSpan="6"/>
+    <dashlet action="action-total-items" title="Total items" colSpan="6"/>
+    <dashlet action="action-pending-approvals" title="Pending approvals" colSpan="6"/>
+    <dashlet action="action-reported-items" title="Reported items" colSpan="6"/>
+  </dashboard>
+</object-views>

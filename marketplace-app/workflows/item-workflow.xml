@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workflow xmlns="http://axelor.com/xml/ns/workflow"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://axelor.com/xml/ns/workflow http://axelor.com/xml/ns/workflow/workflow_7.4.xsd"
+          name="item-status-workflow"
+          model="com.lalafo.marketplace.entity.Item">
+
+  <state name="DRAFT" initial="true"/>
+  <state name="PUBLISHED"/>
+  <state name="REJECTED"/>
+
+  <transition name="approve" from="DRAFT" to="PUBLISHED"/>
+  <transition name="reject" from="PUBLISHED" to="REJECTED"/>
+  <transition name="revise" from="REJECTED" to="DRAFT"/>
+</workflow>
